@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스터디 플래너</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="planner">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Daily Study Planner</p>
+          <h1>오늘의 공부 계획</h1>
+        </div>
+        <div class="date-box">
+          <span id="todayLabel"></span>
+          <strong id="goalRate">0%</strong>
+        </div>
+      </header>
+
+      <section class="summary" aria-label="학습 요약">
+        <div>
+          <span>전체</span>
+          <strong id="totalCount">0</strong>
+        </div>
+        <div>
+          <span>완료</span>
+          <strong id="doneCount">0</strong>
+        </div>
+        <div>
+          <span>남은 계획</span>
+          <strong id="leftCount">0</strong>
+        </div>
+      </section>
+
+      <form id="studyForm" class="study-form">
+        <label>
+          과목
+          <input id="subjectInput" type="text" placeholder="예: 수학" required>
+        </label>
+        <label>
+          할 일
+          <input id="taskInput" type="text" placeholder="예: 문제집 20쪽 풀기" required>
+        </label>
+        <label>
+          시간
+          <input id="timeInput" type="time">
+        </label>
+        <label>
+          중요도
+          <select id="priorityInput">
+            <option value="high">높음</option>
+            <option value="normal" selected>보통</option>
+            <option value="low">낮음</option>
+          </select>
+        </label>
+        <button type="submit">추가</button>
+      </form>
+
+      <section class="toolbar">
+        <div class="tabs" role="tablist" aria-label="필터">
+          <button class="tab active" type="button" data-filter="all">전체</button>
+          <button class="tab" type="button" data-filter="active">진행</button>
+          <button class="tab" type="button" data-filter="done">완료</button>
+        </div>
+        <button id="clearDoneBtn" class="ghost-button" type="button">완료 삭제</button>
+      </section>
+
+      <ul id="taskList" class="task-list" aria-label="공부 계획 목록"></ul>
+      <p id="emptyMessage" class="empty">아직 등록된 공부 계획이 없습니다.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
